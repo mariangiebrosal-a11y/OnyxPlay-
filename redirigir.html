@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OnyxPlay · Cargando...</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100dvh;
+      background: radial-gradient(circle at top, #0b1933 0%, #040711 75%);
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .box {
+      max-width: 380px;
+      width: 100%;
+      background: rgba(10, 18, 36, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand span {
+      color: #38bdf8;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .links a {
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #e0f2fe;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .links a.primary {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #030712;
+      border: none;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="brand"><span>◆</span> OnyxPlay</div>
+    <p id="status-msg">Detectando tu dispositivo...</p>
+    <div class="links">
+      <a id="link-phone" href="telefono.html">Abrir vista de teléfono</a>
+      <a id="link-screen" href="pantalla.html">Abrir vista de pantalla (TV / PC / Tablet)</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const search = window.location.search || "";
+      const phoneTarget = "telefono.html" + search;
+      const screenTarget = "pantalla.html" + search;
+
+      document.getElementById("link-phone").href = phoneTarget;
+      document.getElementById("link-screen").href = screenTarget;
+
+      const ua = navigator.userAgent || "";
+      const isMobileUA = /Android|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+      const isTabletUA = /iPad|Tablet|PlayBook/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua));
+      const smallScreen = window.innerWidth <= 768;
+
+      let target = screenTarget;
+      let label = "Redirigiendo a vista de pantalla...";
+
+      if (isMobileUA || (smallScreen && !isTabletUA)) {
+        target = phoneTarget;
+        label = "Redirigiendo a vista de teléfono...";
+      }
+
+      document.getElementById("status-msg").textContent = label;
+      window.location.replace(target);
+    })();
+  </script>
+</body>
+</html>
